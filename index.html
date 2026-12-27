@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tideline</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section id="auth" class="glass card" hidden>
+  <h1>Tideline</h1><p>Sign in to see your tasks.</p>
+  <form id="authForm">
+    <input name="email" type="email" placeholder="Email" autocomplete="email" required>
+    <input name="password" type="password" placeholder="Password (8+ characters)" minlength="8" autocomplete="current-password" required>
+    <button class="primary" value="in">Sign in</button>
+    <button value="up">Create account</button>
+  </form>
+</section>
+<div id="app" hidden>
+  <nav class="glass">
+    <b>Tideline</b>
+    <a href="#dashboard">Dashboard</a><a href="#tasks">Tasks</a><a href="#board">Board</a><a href="#calendar">Calendar</a><a href="#settings">Settings</a>
+  </nav>
+  <main>
+    <header><h2 id="heading"></h2><button id="theme">Theme</button><button id="add" class="primary">New task</button></header>
+    <div id="tools">
+      <input id="q" type="search" placeholder="Search title, description, category">
+      <select id="fs"><option value="">All statuses</option><option value="todo">To do</option><option value="doing">In progress</option><option value="done">Done</option></select>
+      <select id="fp"><option value="">All priorities</option><option value="3">High</option><option value="2">Medium</option><option value="1">Low</option></select>
+      <select id="sort"><option value="due">Sort by due date</option><option value="priority">Sort by priority</option><option value="status">Sort by status</option></select>
+    </div>
+    <div id="view"></div>
+  </main>
+</div>
+<dialog id="editor" class="glass">
+  <form id="taskForm">
+    <input name="title" placeholder="Task title" maxlength="120" required>
+    <textarea name="description" placeholder="Description" maxlength="2000" rows="3"></textarea>
+    <input name="category" placeholder="Category" maxlength="40">
+    <label>Due date <input name="due_date" type="date"></label>
+    <select name="priority"><option value="1">Low priority</option><option value="2">Medium priority</option><option value="3">High priority</option></select>
+    <select name="status"><option value="todo">To do</option><option value="doing">In progress</option><option value="done">Done</option></select>
+    <button class="primary">Save task</button><button type="button" id="del">Delete task</button><button type="button" id="cancel">Cancel</button>
+  </form>
+</dialog>
+<div id="toasts" aria-live="polite"></div>
+<script type="module" src="app.js"></script>
+</body></html>
